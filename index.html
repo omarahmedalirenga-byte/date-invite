@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Special Date Invite 💌</title>
+  <style>
+    :root {
+      --bg-top: #fff5f8;
+      --bg-bottom: #fde4ee;
+      --accent: #f43f5e;
+      --accent-deep: #be123c;
+      --accent-soft: #ffe4e9;
+      --ink: #18181b;
+      --muted: #52525b;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-line: rgba(255, 255, 255, 0.98);
+      --ring: rgba(244, 63, 94, 0.18);
+      --shadow-card: 0 24px 60px -12px rgba(190, 18, 60, 0.16), 0 4px 18px -2px rgba(24, 24, 27, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 18%, #ffffff 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, #fbcfe8 0%, transparent 48%),
+        linear-gradient(155deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(56px);
+      opacity: 0.45;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 320px;
+      height: 320px;
+      background: #fda4af;
+      top: -80px;
+      left: -60px;
+      animation: driftA 14s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 360px;
+      height: 360px;
+      background: #f9a8d4;
+      bottom: -100px;
+      right: -80px;
+      animation: driftB 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftA {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(45px, 35px, 0); }
+    }
+
+    @keyframes driftB {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-45px, -35px, 0); }
+    }
+
+    .floater {
+      position: absolute;
+      bottom: -44px;
+      font-size: 20px;
+      opacity: 0.42;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      animation: riseSmooth linear infinite;
+    }
+
+    @keyframes riseSmooth {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.45;
+      }
+      88% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translate3d(24px, calc(-100vh - 90px), 0) rotate(18deg);
+        opacity: 0;
+      }
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 900;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 468px;
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid var(--surface-line);
+      border-radius: 30px;
+      padding: 32px 26px 28px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    .progress-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+
+    .progress-seg {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-seg.active::after,
+    .progress-seg.done::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-deep));
+      border-radius: 999px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-glyph {
+      font-size: 54px;
+      line-height: 1;
+      margin-bottom: 14px;
+      display: inline-block;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      animation: floatBadge 2.4s ease-in-out infinite;
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -6px, 0); }
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.24;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .lead {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+      animation: viewEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes viewEnter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 60px;
+      position: relative;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 16px;
+      padding: 14px 26px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .btn:active {
+      transform: translate3d(0, 1px, 0) scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+      color: #ffffff;
+      box-shadow: 0 12px 24px -6px rgba(225, 29, 72, 0.42);
+      z-index: 4;
+    }
+
+    .btn-primary:hover {
+      transform: translate3d(0, -2px, 0) scale(1.02);
+      box-shadow: 0 16px 28px -6px rgba(225, 29, 72, 0.5);
+    }
+
+    .btn-ghost {
+      background: #ffffff;
+      color: #3f3f46;
+      border: 1.5px solid #e4e4e7;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      z-index: 30;
+      transition: left 0.12s cubic-bezier(0.22, 1, 0.36, 1), top 0.12s cubic-bezier(0.22, 1, 0.36, 1), transform 0.12s ease;
+    }
+
+    .tease-note {
+      margin-top: 14px;
+      min-height: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-deep);
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .choice-card {
+      background: #ffffff;
+      border: 1.5px solid #fce7f3;
+      border-radius: 22px;
+      padding: 22px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .choice-card:hover {
+      transform: translate3d(0, -3px, 0);
+      border-color: var(--accent);
+      box-shadow: 0 14px 26px -10px rgba(244, 63, 94, 0.25);
+    }
+
+    .choice-icon {
+      font-size: 36px;
+      line-height: 1.1;
+    }
+
+    .choice-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .choice-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .field-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #3f3f46;
+      margin-bottom: 9px;
+      text-align: left;
+    }
+
+    .month-tag {
+      color: var(--accent-deep);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .days-scroller {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-height: 196px;
+      overflow-y: auto;
+      padding: 2px 4px 8px 2px;
+      margin-bottom: 16px;
+    }
+
+    .day-tile {
+      background: #ffffff;
+      border: 1.5px solid #f4f4f5;
+      border-radius: 14px;
+      padding: 9px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .day-tile:hover {
+      border-color: #fda4af;
+      transform: translate3d(0, -1px, 0);
+    }
+
+    .day-tile.selected {
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 16px -6px rgba(225, 29, 72, 0.45);
+    }
+
+    .day-wk {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      opacity: 0.82;
+    }
+
+    .day-num {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .times-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .time-chip {
+      background: #ffffff;
+      border: 1.5px solid #f4f4f5;
+      border-radius: 12px;
+      padding: 9px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #27272a;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .time-chip:hover {
+      border-color: #fda4af;
+    }
+
+    .time-chip.selected {
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 14px -5px rgba(225, 29, 72, 0.4);
+    }
+
+    .custom-time {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #e4e4e7;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .custom-time:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+
+    .btn-block {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .pass-card {
+      background: #ffffff;
+      border: 1.5px dashed #fda4af;
+      border-radius: 22px;
+      padding: 18px 20px;
+      margin: 16px 0 20px;
+      text-align: left;
+    }
+
+    .pass-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid #fff1f2;
+    }
+
+    .pass-row:last-child {
+      border-bottom: 0;
+    }
+
+    .pass-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .pass-value {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .copy-feedback {
+      margin-top: 10px;
+      min-height: 18px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #059669;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .copy-feedback.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <canvas id="fx-canvas"></canvas>
+
+  <main class="shell" id="appShell">
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-seg active" id="prog1"></div>
+      <div class="progress-seg" id="prog2"></div>
+      <div class="progress-seg" id="prog3"></div>
+      <div class="progress-seg" id="prog4"></div>
+    </div>
+
+    <section class="view active" id="view1">
+      <div class="pill-tag">✨ Date Invitation</div>
+      <div class="hero-glyph">💌</div>
+      <h1>Would you like to go on a date with me?</h1>
+      <p class="lead">Good company, sweet vibes, and a great time together—what do you say?</p>
+
+      <div class="cta-row">
+        <button class="btn btn-primary" id="yesBtn" type="button">Yes! 💖</button>
+        <button class="btn btn-ghost" id="noBtn" type="button">No 🙈</button>
+      </div>
+      <div class="tease-note" id="teaseNote"></div>
+    </section>
+
+    <section class="view" id="view2">
+      <div class="pill-tag">Step 1 of 2 • Plan Type</div>
+      <h1>Grab drinks or get food? 🥰</h1>
+      <p class="lead">Pick whichever sounds better to you right now:</p>
+
+      <div class="choice-grid">
+        <button class="choice-card" type="button" onclick="choosePlan('Grab Drinks ☕🧋')">
+          <span class="choice-icon">☕🧋</span>
+          <span class="choice-title">Grab Drinks</span>
+          <span class="choice-sub">Coffee, matcha, or refreshing drinks</span>
+        </button>
+        <button class="choice-card" type="button" onclick="choosePlan('Get Food 🍝🍣')">
+          <span class="choice-icon">🍝🍣</span>
+          <span class="choice-title">Get Food</span>
+          <span class="choice-sub">Cozy dinner, lunch, or favorite bites</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="view" id="view3">
+      <div class="pill-tag">Step 2 of 2 • Day & Time</div>
+      <h1>When works best for you? 🗓️</h1>
+      <p class="lead" style="margin-bottom: 16px;">Select any remaining day this month and your preferred time:</p>
+
+      <div class="field-head">
+        <span>Remaining Days</span>
+        <span class="month-tag" id="monthBadge"></span>
+      </div>
+      <div class="days-scroller" id="daysGrid"></div>
+
+      <div class="field-head">
+        <span>Pick a Time</span>
+      </div>
+      <div class="times-grid" id="timesGrid">
+        <button class="time-chip" type="button" onclick="chooseTime(this, '5:00 PM')">5:00 PM</button>
+        <button class="time-chip" type="button" onclick="chooseTime(this, '6:30 PM')">6:30 PM</button>
+        <button class="time-chip selected" type="button" onclick="chooseTime(this, '7:30 PM')">7:30 PM</button>
+        <button class="time-chip" type="button" onclick="chooseTime(this, '8:30 PM')">8:30 PM</button>
+        <button class="time-chip" type="button" onclick="chooseTime(this, '9:30 PM')">9:30 PM</button>
+        <button class="time-chip" type="button" onclick="enableCustomTime(this)">Custom ✏️</button>
+      </div>
+
+      <input
+        type="text"
+        id="customTimeInput"
+        class="custom-time"
+        placeholder="Type custom time (e.g., 4:15 PM)..."
+        style="display: none;"
+      />
+
+      <button class="btn btn-primary btn-block" type="button" onclick="showSummary()">See Date Summary ✨</button>
+    </section>
+
+    <section class="view" id="view4">
+      <div class="pill-tag">🎉 All Set</div>
+      <div class="hero-glyph" style="font-size: 46px; margin-bottom: 10px;">🥂💖</div>
+      <h1>Official Date Pass</h1>
+      <p class="lead" style="margin-bottom: 6px;">Here is everything you picked in one place:</p>
+
+      <div class="pass-card">
+        <div class="pass-row">
+          <span class="pass-label">Date Invite</span>
+          <span class="pass-value" style="color: var(--accent-deep);">Yes! 💖</span>
+        </div>
+        <div class="pass-row">
+          <span class="pass-label">Plan</span>
+          <span class="pass-value" id="outPlan">—</span>
+        </div>
+        <div class="pass-row">
+          <span class="pass-label">Day & Date</span>
+          <span class="pass-value" id="outDay">—</span>
+        </div>
+        <div class="pass-row">
+          <span class="pass-label">Time</span>
+          <span class="pass-value" id="outTime">—</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block" type="button" onclick="copyDateSummary()">Copy Summary to Send 💌</button>
+      <div class="copy-feedback" id="copyFeedback">Copied to clipboard! Ready to paste 💖</div>
+    </section>
+  </main>
+
+  <script>
+    const booking = {
+      plan: '',
+      day: '',
+      time: '7:30 PM'
+    };
+
+    const ambientLayer = document.getElementById('ambientLayer');
+    const ambientSymbols = ['💖', '✨', '🌸', '💌', '💕', '🍓'];
+    const frag = document.createDocumentFragment();
+
+    for (let i = 0; i < 16; i++) {
+      const el = document.createElement('span');
+      el.className = 'floater';
+      el.textContent = ambientSymbols[i % ambientSymbols.length];
+      el.style.left = ((i * 6.5 + Math.random() * 4) % 96) + 'vw';
+      el.style.animationDuration = (7 + (i % 5) * 1.4) + 's';
+      el.style.animationDelay = (-(i * 0.9)) + 's';
+      el.style.fontSize = (17 + (i % 4) * 3) + 'px';
+      frag.appendChild(el);
+    }
+    ambientLayer.appendChild(frag);
+
+    function setStep(stepNumber) {
+      document.querySelectorAll('.view').forEach((v, idx) => {
+        v.classList.toggle('active', idx + 1 === stepNumber);
+      });
+      for (let s = 1; s <= 4; s++) {
+        const seg = document.getElementById('prog' + s);
+        seg.classList.remove('active', 'done');
+        if (s < stepNumber) seg.classList.add('done');
+        else if (s === stepNumber) seg.classList.add('active');
+      }
+    }
+
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const teaseNote = document.getElementById('teaseNote');
+    const teaseLines = [
+      'Nice try! That button has places to be 😜',
+      'Too fast for you! ✨',
+      'The pink button looks way better anyway 💖',
+      'No is taking a break today 🥰'
+    ];
+    let escapes = 0;
+
+    function dodgeNo(ev) {
+      if (ev) ev.preventDefault();
+      escapes++;
+      teaseNote.textContent = teaseLines[Math.min(escapes - 1, teaseLines.length - 1)];
+
+      const rect = noBtn.getBoundingClientRect();
+      const margin = 18;
+      const maxX = Math.max(margin, window.innerWidth - rect.width - margin);
+      const maxY = Math.max(margin, window.innerHeight - rect.height - margin);
+
+      const nextX = margin + Math.random() * (maxX - margin);
+      const nextY = margin + Math.random() * (maxY - margin);
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = Math.round(nextX) + 'px';
+      noBtn.style.top = Math.round(nextY) + 'px';
+
+      const yesScale = Math.min(1 + escapes * 0.04, 1.24);
+      yesBtn.style.transform = `translate3d(0, 0, 0) scale(${yesScale})`;
+    }
+
+    noBtn.addEventListener('pointerenter', dodgeNo);
+    noBtn.addEventListener('touchstart', dodgeNo, { passive: false });
+    noBtn.addEventListener('click', dodgeNo);
+
+    yesBtn.addEventListener('click', () => {
+      noBtn.style.display = 'none';
+      spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 42);
+      setStep(2);
+    });
+
+    function choosePlan(planText) {
+      booking.plan = planText;
+      buildRemainingMonthDays();
+      setStep(3);
+    }
+
+    function buildRemainingMonthDays() {
+      const daysGrid = document.getElementById('daysGrid');
+      const monthBadge = document.getElementById('monthBadge');
+      daysGrid.innerHTML = '';
+
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = today.getMonth();
+      const startDay = today.getDate();
+      const endDay = new Date(year, month + 1, 0).getDate();
+
+      monthBadge.textContent = today.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+      const dayFrag = document.createDocumentFragment();
+      for (let day = startDay; day <= endDay; day++) {
+        const dObj = new Date(year, month, day);
+        const wkShort = dObj.toLocaleDateString('en-US', { weekday: 'short' });
+        const fullDateText = dObj.toLocaleDateString('en-US', {
+          weekday: 'long',
+          month: 'short',
+          day: 'numeric'
+        });
+
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'day-tile' + (day === startDay ? ' selected' : '');
+        tile.innerHTML = `<span class="day-wk">${day === startDay ? 'Today' : wkShort}</span><span class="day-num">${day}</span>`;
+
+        if (day === startDay) {
+          booking.day = fullDateText;
+        }
+
+        tile.addEventListener('click', () => {
+          daysGrid.querySelectorAll('.day-tile').forEach(el => el.classList.remove('selected'));
+          tile.classList.add('selected');
+          booking.day = fullDateText;
+        });
+
+        dayFrag.appendChild(tile);
+      }
+      daysGrid.appendChild(dayFrag);
+    }
+
+    function chooseTime(el, timeValue) {
+      document.querySelectorAll('#timesGrid .time-chip').forEach(chip => chip.classList.remove('selected'));
+      el.classList.add('selected');
+      const customInput = document.getElementById('customTimeInput');
+      customInput.style.display = 'none';
+      booking.time = timeValue;
+    }
+
+    function enableCustomTime(el) {
+      document.querySelectorAll('#timesGrid .time-chip').forEach(chip => chip.classList.remove('selected'));
+      el.classList.add('selected');
+      const customInput = document.getElementById('customTimeInput');
+      customInput.style.display = 'block';
+      customInput.focus();
+    }
+
+    function showSummary() {
+      const customInput = document.getElementById('customTimeInput');
+      if (customInput.style.display === 'block' && customInput.value.trim()) {
+        booking.time = customInput.value.trim();
+      }
+
+      document.getElementById('outPlan').textContent = booking.plan || 'Grab Drinks ☕🧋';
+      document.getElementById('outDay').textContent = booking.day || 'Today';
+      document.getElementById('outTime').textContent = booking.time;
+
+      spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.4, 52);
+      setStep(4);
+    }
+
+    function copyDateSummary() {
+      const summaryText = [
+        '💖 Date Confirmed!',
+        `✨ Plan: ${booking.plan}`,
+        `🗓️ Day: ${booking.day}`,
+        `⏰ Time: ${booking.time}`
+      ].join('\n');
+
+      const feedback = document.getElementById('copyFeedback');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summaryText).then(() => {
+          feedback.classList.add('visible');
+          spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.55, 28);
+          setTimeout(() => feedback.classList.remove('visible'), 2800);
+        });
+      }
+    }
+
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d', { alpha: true });
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let viewW = window.innerWidth;
+    let viewH = window.innerHeight;
+    let burstItems = [];
+    let rafId = null;
+    let lastTs = 0;
+
+    function resizeFx() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      viewW = window.innerWidth;
+      viewH = window.innerHeight;
+      canvas.width = Math.floor(viewW * dpr);
+      canvas.height = Math.floor(viewH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', resizeFx, { passive: true });
+    resizeFx();
+
+    const burstIcons = ['💖', '✨', '🌸', '💕', '🎉'];
+
+    function spawnBurst(originX, originY, count) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = 220 + Math.random() * 440;
+        burstItems.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 180,
+          size: 18 + Math.random() * 11,
+          glyph: burstIcons[i % burstIcons.length],
+          alpha: 1,
+          rot: (Math.random() - 0.5) * 0.6,
+          vRot: (Math.random() - 0.5) * 5
+        });
+      }
+      if (!rafId) {
+        lastTs = performance.now();
+        rafId = requestAnimationFrame(stepBurst);
+      }
+    }
+
+    function stepBurst(now) {
+      const dt = Math.min((now - lastTs) / 1000, 0.034);
+      lastTs = now;
+
+      ctx.clearRect(0, 0, viewW, viewH);
+
+      for (let i = burstItems.length - 1; i >= 0; i--) {
+        const p = burstItems[i];
+        p.vy += 760 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vRot * dt;
+        p.alpha -= 0.95 * dt;
+
+        if (p.alpha <= 0) {
+          burstItems.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.font = `${p.size}px serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(p.glyph, 0, 0);
+        ctx.restore();
+      }
+
+      if (burstItems.length > 0) {
+        rafId = requestAnimationFrame(stepBurst);
+      } else {
+        rafId = null;
+      }
+    }
+  </script>
+</body>
+</html>
